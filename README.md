@@ -2,7 +2,7 @@
 
 A privacy-first natural-language business intelligence app for **eBay Seller Hub Orders Reports**, built with **Streamlit**, **SQLite**, **Pandas**, and the **Google Gemini API (`google-genai`, `gemini-3.5-flash-lite`)**.
 
-**[Live Interactive Demo](https://ebay-nl-sales-analyst-dh5tfhumvh8pe5icrgu4wv.streamlit.app/)** — Query the pre-loaded 500-order dataset or upload your own eBay Orders CSV directly in your browser.
+**[Live Interactive Demo](https://ebay-nl-sales-analyst-dh5tfhumvh8pe5icrgu4wv.streamlit.app/)** — Query the pre-loaded 500-sample order dataset or upload your own eBay Orders CSV directly in your browser.
 
 ## Demo
 
@@ -10,11 +10,11 @@ A privacy-first natural-language business intelligence app for **eBay Seller Hub
 
 ## Features
 
-- **Real eBay 82-Column CSV Ingestion**: Dynamically detects the `Sales Record Number` header row past top metadata/blank lines, cleans currency strings (`$49.99 -> 49.99`), normalizes dates to ISO `YYYY-MM-DD`, computes `net_item_revenue`, and derives `derived_category` from titles and SKUs.
+- **Real eBay 82-Column CSV Ingestion**: Dynamically detects the `Sales Record Number` header row past top metadata/blank lines, cleans currency strings (`$49.99 -> 49.99`), normalizes dates `YYYY-MM-DD`, computes `net_item_revenue`, and derives `derived_category` from titles and SKUs.
 - **PII Stripping at Ingestion**: Strips buyer PII columns (`Buyer Name`, `Buyer Email`, `Buyer Address 1/2`, `Ship To Name`, `Ship To Phone`, `Ship To Address 1/2`) before any database write.
 - **Idempotent SQLite Upserts**: Keyed on `("Order Number", "Item Number")` so overlapping CSV uploads update existing records without duplicating rows.
 - **Read-Only Self-Healing NL-to-SQL Agent**: Uses `gemini-3.5-flash-lite` grounded on live SQLite schema & distinct values, enforces strict `SELECT`-only validation, executes against a read-only SQLite URI connection, and retries up to 2 times on SQL errors.
-- **Interactive Streamlit Dashboard**: Auto-seeds 500 synthetic orders on first launch, displays KPI cards, supports drag-and-drop CSV uploads, clickable sample questions, interactive charts/tables, and expandable generated SQL.
+- **Interactive Streamlit Dashboard**: Auto-seeds 500 sample orders on first launch, displays KPI cards, supports drag-and-drop CSV uploads, clickable sample questions, interactive charts/tables, and expandable generated SQL.
 - **25-Question Evaluation Suite**: Benchmarks execution match accuracy and query latency across diverse analytics questions.
 
 ---
