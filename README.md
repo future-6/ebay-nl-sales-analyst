@@ -2,6 +2,8 @@
 
 A privacy-first natural-language business intelligence app for **eBay Seller Hub Orders Reports**, built with **Streamlit**, **SQLite**, **Pandas**, and the **Google Gemini API (`google-genai`, `gemini-3.5-flash-lite`)**.
 
+**[Live Interactive Demo](https://ebay-nl-sales-analyst-dh5tfhumvh8pe5icrgu4wv.streamlit.app/)** — Query the pre-loaded 500-order dataset or upload your own eBay Orders CSV directly in your browser.
+
 ## Demo
 
 ![eBay NL Sales Analyst Demo](assets/demo_screenshot.png)
