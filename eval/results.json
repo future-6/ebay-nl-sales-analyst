@@ -1,0 +1,261 @@
+{
+  "mode": "live",
+  "total_questions": 25,
+  "execution_matches": 25,
+  "execution_match_accuracy_pct": 100.0,
+  "valid_sql_rate_pct": 100.0,
+  "retried_queries": 0,
+  "avg_latency_seconds": 2.713,
+  "results": [
+    {
+      "id": 1,
+      "question": "What is the total net item revenue across all orders?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.838,
+      "predicted_sql": "SELECT SUM(net_item_revenue) AS total_net_item_revenue FROM orders",
+      "ground_truth_sql": "SELECT ROUND(SUM(net_item_revenue), 2) AS total_net_revenue FROM orders;"
+    },
+    {
+      "id": 2,
+      "question": "What is the total gross revenue including tax (Total Price) across all orders?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.471,
+      "predicted_sql": "SELECT SUM(\"Total Price\") AS total_gross_revenue FROM orders",
+      "ground_truth_sql": "SELECT ROUND(SUM(\"Total Price\"), 2) AS total_gross_revenue FROM orders;"
+    },
+    {
+      "id": 3,
+      "question": "How many distinct orders are in the database?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 6.016,
+      "predicted_sql": "SELECT COUNT(DISTINCT \"Order Number\") AS distinct_orders_count FROM orders",
+      "ground_truth_sql": "SELECT COUNT(DISTINCT \"Order Number\") AS total_orders FROM orders;"
+    },
+    {
+      "id": 4,
+      "question": "How many total units were sold?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 5.833,
+      "predicted_sql": "SELECT SUM(\"Quantity\") AS total_units_sold FROM orders",
+      "ground_truth_sql": "SELECT SUM(\"Quantity\") AS units_sold FROM orders;"
+    },
+    {
+      "id": 5,
+      "question": "What is the average net item revenue per distinct order?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.494,
+      "predicted_sql": "SELECT SUM(net_item_revenue) / COUNT(DISTINCT \"Order Number\") AS avg_net_item_revenue_per_order FROM orders",
+      "ground_truth_sql": "SELECT ROUND(SUM(net_item_revenue) / COUNT(DISTINCT \"Order Number\"), 2) AS avg_order_value FROM orders;"
+    },
+    {
+      "id": 6,
+      "question": "Which derived category generated the highest net item revenue? Return the category and revenue.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 7.99,
+      "predicted_sql": "SELECT \"derived_category\", SUM(\"net_item_revenue\") AS total_net_revenue FROM orders GROUP BY \"derived_category\" ORDER BY total_net_revenue DESC LIMIT 1",
+      "ground_truth_sql": "SELECT derived_category, ROUND(SUM(net_item_revenue), 2) AS total_revenue FROM orders GROUP BY derived_category ORDER BY total_revenue DESC LIMIT 1;"
+    },
+    {
+      "id": 7,
+      "question": "Show net item revenue and distinct order count by derived category, ordered by revenue descending.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 5.478,
+      "predicted_sql": "SELECT \"derived_category\", SUM(\"net_item_revenue\") AS \"total_net_revenue\", COUNT(DISTINCT \"Order Number\") AS \"order_count\" FROM orders GROUP BY \"derived_category\" ORDER BY \"total_net_revenue\" DESC",
+      "ground_truth_sql": "SELECT derived_category, ROUND(SUM(net_item_revenue), 2) AS revenue, COUNT(DISTINCT \"Order Number\") AS order_count FROM orders GROUP BY derived_category ORDER BY revenue DESC;"
+    },
+    {
+      "id": 8,
+      "question": "Show total units sold for each derived category ordered from highest to lowest.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.504,
+      "predicted_sql": "SELECT \"derived_category\", SUM(\"Quantity\") AS total_units_sold FROM orders GROUP BY \"derived_category\" ORDER BY total_units_sold DESC",
+      "ground_truth_sql": "SELECT derived_category, SUM(\"Quantity\") AS units_sold FROM orders GROUP BY derived_category ORDER BY units_sold DESC;"
+    },
+    {
+      "id": 9,
+      "question": "Compare net item revenue and distinct order volume from Promoted Listings vs. organic sales.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 5.232,
+      "predicted_sql": "SELECT \"Sold Via Promoted Listings\", SUM(\"net_item_revenue\") AS total_net_revenue, COUNT(DISTINCT \"Order Number\") AS distinct_order_volume FROM orders GROUP BY \"Sold Via Promoted Listings\"",
+      "ground_truth_sql": "SELECT \"Sold Via Promoted Listings\", ROUND(SUM(net_item_revenue), 2) AS revenue, COUNT(DISTINCT \"Order Number\") AS order_count FROM orders GROUP BY \"Sold Via Promoted Listings\" ORDER BY revenue DESC;"
+    },
+    {
+      "id": 10,
+      "question": "What percentage of distinct orders came from Promoted Listings?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.943,
+      "predicted_sql": "SELECT ROUND(SUM(CASE WHEN \"Sold Via Promoted Listings\" = 'Yes' THEN 1 ELSE 0 END) * 100.0 / COUNT(DISTINCT \"Order Number\"), 2) AS promoted_order_percentage FROM (SELECT DISTINCT \"Order Number\", \"Sold Via Promoted Listings\" FROM orders)",
+      "ground_truth_sql": "SELECT ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"Sold Via Promoted Listings\" = 'Yes' THEN \"Order Number\" END) / COUNT(DISTINCT \"Order Number\"), 2) AS promoted_order_pct FROM orders;"
+    },
+    {
+      "id": 11,
+      "question": "What are the top 10 SKUs (Custom Label) by total net item revenue?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.585,
+      "predicted_sql": "SELECT \"Custom Label\", SUM(\"net_item_revenue\") AS total_net_revenue FROM orders WHERE \"Custom Label\" IS NOT NULL AND \"Custom Label\" != '' GROUP BY \"Custom Label\" ORDER BY total_net_revenue DESC LIMIT 10",
+      "ground_truth_sql": "SELECT \"Custom Label\", ROUND(SUM(net_item_revenue), 2) AS total_revenue FROM orders GROUP BY \"Custom Label\" ORDER BY total_revenue DESC LIMIT 10;"
+    },
+    {
+      "id": 12,
+      "question": "What are the top 5 item titles by total units sold?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.639,
+      "predicted_sql": "SELECT \"Item Title\", SUM(\"Quantity\") AS total_units_sold FROM orders GROUP BY \"Item Title\" ORDER BY total_units_sold DESC LIMIT 5",
+      "ground_truth_sql": "SELECT \"Item Title\", SUM(\"Quantity\") AS units_sold FROM orders GROUP BY \"Item Title\" ORDER BY units_sold DESC LIMIT 5;"
+    },
+    {
+      "id": 13,
+      "question": "Show the monthly net item revenue trend over the last 12 months ordered chronologically.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.558,
+      "predicted_sql": "SELECT strftime('%Y-%m', \"Sale Date\") AS month, SUM(net_item_revenue) AS total_net_revenue FROM orders WHERE \"Sale Date\" >= date((SELECT MAX(\"Sale Date\") FROM orders), '-12 months') GROUP BY month ORDER BY month ASC",
+      "ground_truth_sql": "SELECT strftime('%Y-%m', \"Sale Date\") AS month, ROUND(SUM(net_item_revenue), 2) AS monthly_revenue FROM orders WHERE \"Sale Date\" >= date((SELECT MAX(\"Sale Date\") FROM orders), '-12 months') GROUP BY month ORDER BY month ASC;"
+    },
+    {
+      "id": 14,
+      "question": "Which month (YYYY-MM) had the highest net item revenue? Return the month and revenue.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.586,
+      "predicted_sql": "SELECT strftime('%Y-%m', \"Sale Date\") AS month, SUM(net_item_revenue) AS total_net_revenue FROM orders GROUP BY month ORDER BY total_net_revenue DESC LIMIT 1",
+      "ground_truth_sql": "SELECT strftime('%Y-%m', \"Sale Date\") AS month, ROUND(SUM(net_item_revenue), 2) AS monthly_revenue FROM orders GROUP BY month ORDER BY monthly_revenue DESC LIMIT 1;"
+    },
+    {
+      "id": 15,
+      "question": "What are the top 5 Ship To States by distinct order volume?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 5.971,
+      "predicted_sql": "SELECT \"Ship To State\", COUNT(DISTINCT \"Order Number\") AS order_volume FROM orders WHERE \"Ship To State\" IS NOT NULL AND \"Ship To State\" != '' GROUP BY \"Ship To State\" ORDER BY order_volume DESC LIMIT 5",
+      "ground_truth_sql": "SELECT \"Ship To State\", COUNT(DISTINCT \"Order Number\") AS order_count FROM orders GROUP BY \"Ship To State\" ORDER BY order_count DESC LIMIT 5;"
+    },
+    {
+      "id": 16,
+      "question": "What are the top 5 Ship To States by total net item revenue?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 5.887,
+      "predicted_sql": "SELECT \"Ship To State\", SUM(net_item_revenue) AS total_net_revenue FROM orders WHERE \"Ship To State\" IS NOT NULL AND \"Ship To State\" != '' GROUP BY \"Ship To State\" ORDER BY total_net_revenue DESC LIMIT 5",
+      "ground_truth_sql": "SELECT \"Ship To State\", ROUND(SUM(net_item_revenue), 2) AS total_revenue FROM orders GROUP BY \"Ship To State\" ORDER BY total_revenue DESC LIMIT 5;"
+    },
+    {
+      "id": 17,
+      "question": "Show distinct order count and net item revenue by Ship To Country ordered by revenue descending.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.942,
+      "predicted_sql": "SELECT \"Ship To Country\", COUNT(DISTINCT \"Order Number\") AS \"distinct_orders\", SUM(\"net_item_revenue\") AS \"total_net_item_revenue\" FROM orders GROUP BY \"Ship To Country\" ORDER BY \"total_net_item_revenue\" DESC",
+      "ground_truth_sql": "SELECT \"Ship To Country\", COUNT(DISTINCT \"Order Number\") AS order_count, ROUND(SUM(net_item_revenue), 2) AS total_revenue FROM orders GROUP BY \"Ship To Country\" ORDER BY total_revenue DESC;"
+    },
+    {
+      "id": 18,
+      "question": "Show distinct order count and total shipping charges by Shipping Service ordered by order count descending.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.641,
+      "predicted_sql": "SELECT \"Shipping Service\", COUNT(DISTINCT \"Order Number\") AS order_count, SUM(\"Shipping And Handling\") AS total_shipping_charges FROM orders GROUP BY \"Shipping Service\" ORDER BY order_count DESC",
+      "ground_truth_sql": "SELECT \"Shipping Service\", COUNT(DISTINCT \"Order Number\") AS order_count, ROUND(SUM(\"Shipping And Handling\"), 2) AS total_shipping FROM orders GROUP BY \"Shipping Service\" ORDER BY order_count DESC;"
+    },
+    {
+      "id": 19,
+      "question": "How many distinct orders had free shipping (Shipping And Handling equal to 0)?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.612,
+      "predicted_sql": "SELECT COUNT(DISTINCT \"Order Number\") FROM orders WHERE \"Shipping And Handling\" = 0",
+      "ground_truth_sql": "SELECT COUNT(DISTINCT \"Order Number\") AS free_shipping_orders FROM orders WHERE \"Shipping And Handling\" = 0;"
+    },
+    {
+      "id": 20,
+      "question": "What is the total eBay Collected Tax across all orders?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.69,
+      "predicted_sql": "SELECT SUM(\"eBay Collected Tax\") AS total_ebay_collected_tax FROM orders",
+      "ground_truth_sql": "SELECT ROUND(SUM(\"eBay Collected Tax\"), 2) AS total_tax FROM orders;"
+    },
+    {
+      "id": 21,
+      "question": "Show distinct order count by Payment Method ordered from highest to lowest.",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.605,
+      "predicted_sql": "SELECT \"Payment Method\", COUNT(DISTINCT \"Order Number\") AS \"Order Count\" FROM orders GROUP BY \"Payment Method\" ORDER BY \"Order Count\" DESC",
+      "ground_truth_sql": "SELECT \"Payment Method\", COUNT(DISTINCT \"Order Number\") AS order_count FROM orders GROUP BY \"Payment Method\" ORDER BY order_count DESC;"
+    },
+    {
+      "id": 22,
+      "question": "What is the average number of days between Sale Date and Shipped On Date?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.621,
+      "predicted_sql": "SELECT AVG(julianday(\"Shipped On Date\") - julianday(\"Sale Date\")) AS avg_shipping_days FROM orders WHERE \"Shipped On Date\" IS NOT NULL AND \"Sale Date\" IS NOT NULL",
+      "ground_truth_sql": "SELECT ROUND(AVG(julianday(\"Shipped On Date\") - julianday(\"Sale Date\")), 2) AS avg_days_to_ship FROM orders WHERE \"Sale Date\" IS NOT NULL AND \"Shipped On Date\" IS NOT NULL;"
+    },
+    {
+      "id": 23,
+      "question": "How many distinct orders contain more than one line item?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 0.614,
+      "predicted_sql": "SELECT COUNT(*) FROM (SELECT \"Order Number\" FROM orders GROUP BY \"Order Number\" HAVING COUNT(DISTINCT \"Item Number\") > 1)",
+      "ground_truth_sql": "SELECT COUNT(*) AS multi_item_orders FROM (SELECT \"Order Number\" FROM orders GROUP BY \"Order Number\" HAVING COUNT(*) > 1);"
+    },
+    {
+      "id": 24,
+      "question": "What is the total net item revenue for Electronics orders sold via Promoted Listings?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 8.108,
+      "predicted_sql": "SELECT SUM(net_item_revenue) AS total_net_item_revenue FROM orders WHERE \"derived_category\" = 'Electronics' AND \"Sold Via Promoted Listings\" = 'Yes'",
+      "ground_truth_sql": "SELECT ROUND(SUM(net_item_revenue), 2) AS promoted_electronics_revenue FROM orders WHERE derived_category = 'Electronics' AND \"Sold Via Promoted Listings\" = 'Yes';"
+    },
+    {
+      "id": 25,
+      "question": "What are the top 3 derived categories by average Sold For price?",
+      "match": true,
+      "valid_sql": true,
+      "retries_used": 0,
+      "latency_seconds": 6.972,
+      "predicted_sql": "SELECT \"derived_category\", AVG(\"Sold For\") AS avg_sold_for FROM orders GROUP BY \"derived_category\" ORDER BY avg_sold_for DESC LIMIT 3",
+      "ground_truth_sql": "SELECT derived_category, ROUND(AVG(\"Sold For\"), 2) AS avg_sold_for FROM orders GROUP BY derived_category ORDER BY avg_sold_for DESC LIMIT 3;"
+    }
+  ]
+}
